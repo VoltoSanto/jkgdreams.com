@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JKG Dreams</title>
+<script>document.documentElement.classList.add("js")</script>
+<meta name="description" content="JKG Dreams builds websites that get you found, custom tools that save time, and interactive experiences people remember.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#8ec6f3">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://jkgdreams.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JKG Dreams">
+<meta property="og:title" content="JKG Dreams">
+<meta property="og:description" content="Build what you wish existed. Websites that get you found, custom tools that save time, and interactive experiences people remember.">
+<meta property="og:url" content="https://jkgdreams.com/">
+<meta property="og:image" content="https://jkgdreams.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The JKG Dreams home page: the headline Build what you wish existed beside a suspended sculpture of brass and terracotta frames in a sky-blue room.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"JKG Dreams","url":"https://jkgdreams.com/","logo":"https://jkgdreams.com/assets/jkg-dreams-logo.png","email":"jkg.dreams@gmail.com","description":"JKG Dreams builds websites that get you found, custom tools that save time, and interactive experiences people remember."}</script>
+<style>
+/* VOICE occasion: a studio's front door, confident and calm
+   IDEA one room, six pages. A suspended kinetic sculpture is the far layer; moving between pages
+        moves the camera, never the scroll. Inner pages hang their content on cables, like the
+        sculpture's own plates, in front of a softened room, behind a cream panel that holds the title.
+   PICTURE the machine in a bright sky-blue room, full-bleed; each demo lives in the window it opens
+   COLOUR sky room #8ec6f3, logo cream #fdf6eb, logo terracotta #b84a14, brass #c9a35c, ink #182334
+   TYPE Gloock display + Schibsted Grotesk text
+   START A PROJECT is not a button: it is a card hanging from the top of the screen on two cables
+   LAYOUT laptop: title panel left, room right, rail along the foot on machine pages;
+          phone: title band, room, rail stacked in one screen; inner pages hang as a chain */
+@font-face{font-family:"Gloock";src:url(assets/fonts/gloock-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--room:#8ec6f3;--sky:#8ec6f3;--sky2:#d3e9fb;--cream:#fdf6eb;--terra:#b84a14;--terrahi:#cc5a1f;--terralo:#8c3409;--ivory:#f4ecdc;--ivory2:#e7dcc6;--paper:#fffaf2;--ink:#182334;--ink2:#3f4c5e;--mist:#4a586b;--brass:#c9a35c;--brasshi:#ecd395;--brasslo:#7a5c27;--sienna:#9a4a2b;--siennahi:#b65d3a;--clay:#c68a62;--cable:rgba(44,69,97,.62);--g:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px));--railH:112px;--headH:80px;--appMin:640px;--panelW:min(370px,29vw);--panelR:calc(var(--g) + var(--panelW) + 29px);--display:"Gloock",Georgia,"Times New Roman",serif;--text:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--room)}
+body{margin:0;background:var(--room);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:8px;border:1.5px solid transparent;font-weight:600;font-size:16px;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s,border-color .2s,color .2s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-terra{background:var(--terra);color:#fff8ee;border-color:var(--terralo);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(140,52,9,.25)}
+.btn-terra:hover{background:var(--terrahi)}
+.btn-line{background:rgba(255,255,255,.35);border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:rgba(255,255,255,.7)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:#2a3a52}
+.btn-quiet{background:none;color:var(--ink);padding:0 10px;text-decoration:underline;text-underline-offset:4px}
+.btn-sm{min-height:40px;padding:0 16px;font-size:15px}
+
+/* ---------- header: logo, pages, and the hanging card ---------- */
+.top{position:absolute;z-index:20;top:0;left:0;right:0;height:calc(var(--headH) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:16px;padding:env(safe-area-inset-top,0px) var(--gr) 0 var(--g);pointer-events:none;transition:background-color .4s}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto;min-height:44px}
+.brand img{display:block;height:46px;width:auto;max-width:none}
+.brand .word{font:600 21px/1 var(--text);letter-spacing:-.01em}
+.nav{display:flex;align-items:center;gap:2px;padding:4px;border-radius:10px;background:rgba(253,246,235,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 22px -6px rgba(24,35,52,.22)}
+.nav a{position:relative;display:flex;align-items:center;min-height:40px;padding:0 15px;border-radius:7px;font-size:15px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.85)}
+.nav a[aria-current=page]{color:var(--ink)}
+.nav a[aria-current=page]::after{content:"";position:absolute;left:15px;right:15px;bottom:6px;height:2px;border-radius:1px;background:var(--terra)}
+/* Get in touch hangs from the top edge on two cables, with brass eyelets where they tie on */
+.ticket{position:relative;align-self:flex-start;margin-top:calc(env(safe-area-inset-top,0px) + 24px);display:inline-flex;align-items:center;min-height:46px;padding:4px 18px 0;border-radius:3px;color:var(--terra);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transform-origin:50% -18px;
+  background:radial-gradient(circle at 14px 6px,var(--brasslo) 0 1.5px,var(--brass) 2px 3px,transparent 3.5px),radial-gradient(circle at calc(100% - 14px) 6px,var(--brasslo) 0 1.5px,var(--brass) 2px 3px,transparent 3.5px),var(--paper);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 -1px var(--ivory2),0 12px 22px -8px rgba(24,35,52,.38)}
+.ticket::before,.ticket::after{content:"";position:absolute;bottom:calc(100% - 6px);width:1px;height:calc(30px + env(safe-area-inset-top,0px));background:var(--cable)}
+.ticket::before{left:13.5px}.ticket::after{right:13.5px}
+.ticket:hover{color:var(--terralo);animation:tag-swing 1.6s cubic-bezier(.3,.6,.3,1)}
+.ticket[aria-current=page]{color:var(--cream);background:radial-gradient(circle at 14px 6px,var(--brasslo) 0 1.5px,var(--brass) 2px 3px,transparent 3.5px),radial-gradient(circle at calc(100% - 14px) 6px,var(--brasslo) 0 1.5px,var(--brass) 2px 3px,transparent 3.5px),var(--terra);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 -1px var(--terralo),0 12px 22px -8px rgba(24,35,52,.38)}
+@keyframes tag-swing{0%{transform:none}18%{transform:rotate(2.6deg)}42%{transform:rotate(-1.6deg)}66%{transform:rotate(.7deg)}84%{transform:rotate(-.25deg)}100%{transform:none}}
+.menu-b{display:none;flex:none;width:44px;height:44px;border:0;border-radius:10px;background:rgba(253,246,235,.92);box-shadow:0 6px 16px -6px rgba(24,35,52,.3);cursor:pointer;place-items:center}
+.menu-b i{display:block;width:20px;height:2px;border-radius:1px;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
+
+/* ---------- the room ---------- */
+.hero{position:relative;height:100svh;min-height:var(--appMin);overflow:hidden;isolation:isolate;background:var(--room)}
+.room{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .22s,filter .8s ease}
+.poster{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;transition:filter .8s ease}
+/* inner pages soften the room behind them: depth of field */
+.hero[data-sheet] .room,.hero[data-sheet] .poster{filter:blur(2.5px)}
+.scrim::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s ease;background:linear-gradient(90deg,var(--cream) 0,var(--cream) calc(var(--panelR) - 3px),var(--terra) calc(var(--panelR) - 3px),var(--terra) var(--panelR),rgba(253,246,235,0) var(--panelR))}
+.hero:not([data-cap="0"]) .scrim::after{opacity:1}
+.scrim{position:absolute;inset:0;pointer-events:none;z-index:1;background:
+  linear-gradient(90deg,rgba(200,230,252,.72) 0,rgba(200,230,252,.42) 28%,rgba(200,230,252,0) 50%),
+  linear-gradient(180deg,rgba(200,230,252,.55) 0,rgba(200,230,252,0) 130px)}
+
+.captions{position:absolute;z-index:4;left:var(--g);bottom:calc(var(--railH) + 58px);width:min(610px,45vw);height:0}
+.cap{position:absolute;left:0;bottom:0;width:100%;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.1,1),visibility 0s linear .45s;opacity:0;visibility:hidden;transform:translateY(10px)}
+.cap.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .12s,transform .6s cubic-bezier(.2,.7,.1,1) .12s,visibility 0s}
+.cap-d{width:var(--panelW)}
+h1{font:400 clamp(54px,7.3vw,120px)/.94 var(--display);letter-spacing:-.022em;margin:0 0 26px;text-wrap:balance}
+.lede{font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:#243349;margin:0 0 30px;max-width:31em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cap h2,.pp h2{font:400 clamp(38px,3.5vw,56px)/1 var(--display);letter-spacing:-.02em;margin:0 0 16px}
+.cap p{margin:0 0 14px;color:#2b3a50}
+.cap .note{font-size:14px;color:var(--mist);margin-top:18px}
+.cap .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* light controls */
+.ctrl{margin:18px 0 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:6px}
+.ctrl output{font-weight:400;color:var(--mist);font-variant-numeric:tabular-nums}
+input[type=range].dial{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range].dial::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--brasslo),var(--brass),var(--brasslo))}
+input[type=range].dial::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--brasslo),var(--brass),var(--brasslo))}
+input[type=range].dial::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;border:1px solid #6d5222;background:radial-gradient(circle at 35% 30%,#fbe7b4,var(--brass) 45%,#8a6a2e);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 7px rgba(0,0,0,.06)}
+input[type=range].dial::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:1px solid #6d5222;background:radial-gradient(circle at 35% 30%,#fbe7b4,var(--brass) 45%,#8a6a2e)}
+.status{font-weight:600;min-height:1.6em;margin-top:14px!important;color:var(--ink)!important}
+.meter{height:6px;border-radius:3px;background:rgba(24,35,52,.12);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--terra);transition:width .15s}
+
+/* ---------- the rail ---------- */
+.rail{position:absolute;z-index:5;left:0;right:0;bottom:0;height:var(--railH);padding:0 var(--gr) env(safe-area-inset-bottom,0px) var(--g);display:flex;align-items:center;gap:18px;border-top:1px solid rgba(184,74,20,.28);background:var(--cream);transition:transform .55s cubic-bezier(.2,.7,.1,1),visibility 0s}
+.hero[data-sheet] .rail{transform:translateY(calc(100% + 12px));visibility:hidden;transition:transform .45s cubic-bezier(.5,0,.8,.3),visibility 0s linear .45s}
+.track{position:relative;flex:1;height:92px;margin:0 34px;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.track::before{content:"";position:absolute;left:-34px;right:-34px;top:28px;height:4px;border-radius:2px;background:linear-gradient(180deg,#f1d89b,var(--brass) 50%,#6e5223);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.track::after{content:"";position:absolute;left:0;right:0;top:36px;height:7px;background:repeating-linear-gradient(90deg,rgba(140,100,30,.55) 0 1px,transparent 1px calc(100%/30));opacity:.8}
+.stop{position:absolute;top:0;left:calc(var(--x)*100%);transform:translateX(-50%);height:92px;padding:60px 8px 0;border:0;background:none;color:var(--ink2);font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer}
+.stop::before{content:"";position:absolute;left:50%;top:20px;width:2px;height:22px;margin-left:-1px;background:var(--brass);border-radius:1px}
+.stop:hover,.stop.on{color:var(--terra)}
+.stop:first-of-type{transform:translateX(-30%)}
+.stop:last-of-type{transform:translateX(-70%)}
+.stop .s{display:none}
+/* the grip is the ship from the logo, riding the rail */
+.grip{position:absolute;z-index:2;top:27px;left:calc(var(--gv,0)*100%/3);width:92px;height:58px;margin:-29px 0 0 -46px;border-radius:10px;cursor:grab;touch-action:none;background:url(assets/ship.png) center/contain no-repeat;filter:drop-shadow(0 5px 5px rgba(90,50,20,.28));transition:filter .3s}
+.grip.locked{filter:drop-shadow(0 5px 5px rgba(90,50,20,.28)) drop-shadow(0 0 7px rgba(255,196,96,.95))}
+.grip.dragging{cursor:grabbing;filter:drop-shadow(0 9px 9px rgba(90,50,20,.32))}
+.grip:focus-visible{outline:3px solid var(--terra);outline-offset:4px}
+.pulley{flex:none;width:44px;height:44px;border-radius:50%;margin-top:-22px;border:1px solid #5d461c;transform:rotate(var(--rot,0deg));background:
+  radial-gradient(circle,#2a1f0c 0 4px,transparent 4.5px),
+  repeating-conic-gradient(from 0deg,#6f5223 0 8deg,transparent 8deg 60deg),
+  radial-gradient(circle,#d8b56c 0 13px,#8d6c30 14px 16px,#e7c985 17px 19px,#6f5223 20px)}
+.hint{position:absolute;left:calc(var(--g) + 34px);bottom:calc(100% + 18px);margin:0;font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:8px;transition:opacity .4s}
+.hint::before{content:"";width:22px;height:2px;background:var(--terra)}
+.hint.gone{opacity:0}
+
+/* ---------- demo windows ---------- */
+.slot{position:absolute;z-index:3;left:0;top:0;width:0;height:0;background:var(--ivory);color:var(--ink);overflow:hidden;visibility:hidden;--o:0;transition:visibility 0s linear .6s}
+.slot.open{visibility:visible;--o:1;transition:visibility 0s}
+/* two ivory shutters part from the centre line: the light opening onto the page */
+.slot::before,.slot::after{content:"";position:absolute;z-index:9;left:0;right:0;height:50.5%;background:var(--ivory);pointer-events:none;transition:transform .7s cubic-bezier(.2,.75,.1,1)}
+.slot::before{top:0;transform:translateY(calc(var(--o) * -101%))}
+.slot::after{bottom:0;transform:translateY(calc(var(--o) * 101%))}
+.no-webgl .slot{box-shadow:0 0 0 10px var(--brass),0 0 0 26px var(--sienna),0 30px 60px rgba(0,0,0,.5)}
+
+/* get found */
+.found{position:absolute;inset:0;--split:66%;font-size:14px;line-height:1.35;background:var(--paper)}
+.fv{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.fv::-webkit-scrollbar{display:none}
+.old{right:auto;width:var(--split);background:#fff;overflow:hidden;z-index:2;border-right:0}
+.o-in{position:absolute;left:0;top:0;bottom:0;width:var(--sw,360px);color:#555;font-family:Arial,Helvetica,sans-serif;font-size:11px;overflow:hidden}
+.new{background:transparent;color:var(--ink);z-index:1}
+.found.committed .old,.found.committed .split{display:none}
+
+.o-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#2b2b2b;color:#fff}
+.o-bar b{flex:1;font-size:12px;letter-spacing:.12em}
+.o-bar i{width:16px;height:16px;border-radius:3px;background:#777}
+.o-promo{background:#e4007c;color:#fff;font-weight:700;font-size:9.5px;padding:5px 8px;white-space:nowrap;overflow:hidden}
+.o-hero{height:132px;background:linear-gradient(135deg,#b7c6c9,#6c7f84 60%,#4b5b60);display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:10px;font-style:italic;text-shadow:0 1px 2px #000}
+.o-dots{display:flex;gap:5px;justify-content:center;padding:6px}
+.o-dots i{width:6px;height:6px;border-radius:50%;background:#bbb}
+.o-links{display:flex;flex-wrap:wrap;gap:4px;padding:0 8px}
+.o-links span{border:1px solid #ccc;padding:3px 6px;color:#06c;text-decoration:underline;font-size:10px}
+.o-tiny{font-size:9px;color:#999;padding:6px 8px;margin:0}
+.o-form{margin:6px 8px;padding:8px;border:1px solid #ddd;background:#fafafa}
+.o-form b{display:block;font-size:10px;margin-bottom:6px;color:#333}
+.o-form span{display:block;font-size:9px;color:#666}
+.o-form i{display:block;height:14px;border:1px solid #ccc;background:#fff;margin:2px 0 5px}
+.o-form i.ta{height:34px}
+.o-cap{font-size:10px;border:1px solid #ccc;padding:8px;margin:6px 0;background:#f2f2f2}
+.o-sub{background:#999;color:#fff;font-size:10px;text-align:center;padding:6px}
+.o-cookie{position:absolute;left:0;right:0;bottom:0;background:rgba(30,30,30,.94);color:#ddd;font-size:10px;padding:10px 10px 12px}
+.o-cookie span{display:inline-block;margin:6px 6px 0 0;padding:4px 8px;border:1px solid #888;color:#fff}
+.o-chat{position:absolute;right:8px;bottom:86px;background:#0a7cff;color:#fff;font-size:10px;font-weight:700;padding:8px 10px;border-radius:14px 14px 2px 14px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.o-pop{position:absolute;left:12px;right:12px;top:150px;background:#fff;border:1px solid #ccc;box-shadow:0 6px 18px rgba(0,0,0,.35);padding:12px;font-size:11px;color:#333;text-align:center}
+.o-pop b{display:block;font-size:14px;color:#e4007c;margin-bottom:4px}
+.o-pop small{position:absolute;right:6px;top:2px;font-size:12px;color:#aaa}
+
+.n-head{padding:20px 18px 6px}
+.n-name{font:400 24px/1.05 var(--display);margin:0 0 4px;letter-spacing:-.01em}
+.n-sub{margin:0;color:var(--ink2);font-size:14px}
+.n-form{padding:6px 18px 22px}
+.n-form fieldset{border:0;margin:0;padding:12px 0 4px}
+.n-form legend{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:0;margin-bottom:8px}
+.n-form legend span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:12px}
+.n-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative;display:block;border:1.5px solid #d8cdb7;border-radius:10px;padding:9px 10px;background:#fff;cursor:pointer;min-height:56px}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font-size:14px;line-height:1.2}
+.opt small{color:var(--ink2);font-size:12.5px}
+.opt:has(input:checked){border-color:var(--ink);background:#f1e8d6;box-shadow:inset 0 0 0 1px var(--ink)}
+.opt:has(input:focus-visible){outline:3px solid var(--sienna);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid #d8cdb7;background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip:disabled{color:#a99f8c;text-decoration:line-through;cursor:not-allowed;background:#f4efe5}
+.fld{display:block;margin-bottom:8px}
+.fld span{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.fld input{width:100%;height:44px;border:1.5px solid #cbbfa7;border-radius:8px;padding:0 12px;background:#fff;font-size:16px;color:var(--ink)}
+.fld input:focus{outline:3px solid var(--sienna);outline-offset:1px;border-color:var(--ink)}
+.n-bar{padding:6px 0 0}
+.n-book{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--sienna);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.n-book:disabled{background:#cdbfa8;color:#5e5546;cursor:default}
+.n-done{padding:28px 18px}
+.n-done h3{font:400 34px/1 var(--display);margin:0 0 12px}
+.n-done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 16px;font-size:15px}
+.n-done dt{color:var(--ink2)}
+.n-done dd{margin:0;font-weight:600}
+.n-done .small{font-size:13px;color:var(--ink2)}
+.split{position:absolute;z-index:3;top:0;bottom:0;left:var(--split);width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
+.split::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.split b{position:relative;display:grid;place-items:center;width:40px;height:56px;border-radius:10px;border:1px solid #5d461c;background:linear-gradient(90deg,#f6e1a8,#c9a35c 50%,#8a6a2e);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.split b::before{content:"";width:12px;height:22px;border-left:2px solid #3b2a10;border-right:2px solid #3b2a10}
+.split:focus-visible b{outline:3px solid var(--sienna);outline-offset:2px}
+.tag{position:absolute;z-index:4;top:8px;padding:3px 8px;border-radius:4px;font:700 11px/1.3 var(--text);letter-spacing:.02em;pointer-events:none;transition:opacity .3s}
+.tag-old{left:8px;background:#222;color:#fff}
+.tag-new{right:8px;background:var(--ink);color:var(--paper)}
+.found.committed .tag{opacity:0}
+
+/* save time */
+.time{position:absolute;inset:0;background:var(--paper);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);font-size:14px;line-height:1.4}
+.t-mail{padding:18px 18px 14px;border-right:1px solid #ddd0b6;overflow:auto}
+.t-from{display:flex;justify-content:space-between;gap:8px;margin:0 0 2px;font-size:14px}
+.t-from span{color:var(--ink2);font-size:12.5px;white-space:nowrap}
+.t-subj{font-weight:700;margin:0 0 10px;font-size:15px}
+.t-body{margin:0 0 10px;font-size:15px;line-height:1.5}
+.t-body mark{background:transparent;color:inherit;border-radius:3px;box-shadow:inset 0 -2px 0 rgba(154,74,43,.0);transition:background-color .3s,box-shadow .3s}
+.time.lifting .t-body mark{background:#f3dccb;box-shadow:inset 0 -2px 0 var(--sienna)}
+.t-demo{font-size:12px;color:var(--ink2);margin:0}
+.t-desk{position:relative;display:flex;flex-direction:column;min-height:0}
+.t-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#efe6d3}
+.t-messy{position:absolute;inset:0;padding:14px;transition:opacity .2s}
+.m-step{position:absolute;max-width:62%;padding:8px 10px;font-size:12.5px;line-height:1.35;background:#fff;border:1px solid #d6c9ae;box-shadow:0 2px 6px rgba(17,37,42,.12);opacity:0;transform:translateY(6px) rotate(var(--r,0deg));transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.1,1)}
+.m-step.in{opacity:1;transform:rotate(var(--r,0deg))}
+.m-step time{display:block;font-weight:700;color:var(--sienna);font-size:11.5px;margin-bottom:2px}
+.m-note{background:#f7e58c;border-color:#d9c45d}
+.m-sheet table{border-collapse:collapse;font-size:11.5px}
+.m-sheet td{border:1px solid #c9c2b0;padding:2px 5px;white-space:nowrap}
+.m-sheet .bad{background:#f6cfc1;color:#7a2810;font-weight:700}
+.m-sms{background:#d7ecff;border-color:#a8cdee;border-radius:12px 12px 12px 3px}
+.m-sum{left:14px;right:14px;bottom:10px;max-width:none;background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:13px}
+.m-sum time{color:var(--brasshi)}
+.t-empty{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--ink2);font-size:14px;transition:opacity .3s}
+.t-hand{position:absolute;inset:0;padding:12px;opacity:0;pointer-events:none}
+.card-frame{height:100%;background:#fff;border:1px solid #cfc2a6;border-radius:12px;box-shadow:0 8px 24px rgba(17,37,42,.12);overflow:hidden}
+.card{height:100%;padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card-h b{font:400 21px/1.05 var(--display)}
+.card-h span{font-size:12px;font-weight:700;background:var(--ink);color:var(--paper);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;font-size:13.5px}
+.card dt{color:var(--ink2)}
+.card dd{margin:0;font-weight:600}
+.slotv{display:inline-block;border-radius:3px}
+.t-hand.final .slotv{visibility:visible}
+.slotv{visibility:hidden}
+.next{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;background:#f2e5d3;font-size:13.5px}
+.next i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:4px;border:2px solid var(--sienna)}
+.draft{font-size:13px;color:var(--ink2);border-left:3px solid var(--brass);padding-left:10px;margin:0}
+.t-fly{position:absolute;inset:0;pointer-events:none;z-index:5}
+.fly{position:absolute;left:0;top:0;padding:1px 4px;margin:-1px -4px;border-radius:4px;background:#f3dccb;box-shadow:inset 0 -2px 0 var(--sienna),0 4px 10px rgba(17,37,42,.18);font-weight:600;white-space:nowrap;will-change:transform;display:none;overflow:hidden}
+.fly span{position:absolute;left:4px;top:1px;transition:none}
+.fly span+span{opacity:0}
+.t-controls{display:flex;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid #ddd0b6;background:var(--paper);flex-wrap:wrap}
+.t-push{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.t-push:disabled{opacity:.5;cursor:default}
+.lever{flex:1;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;min-width:220px}
+.lever span{white-space:nowrap}
+.lever input{flex:1;-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer;touch-action:pan-y}
+.lever input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#cdbfa8,var(--sienna));box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.lever input::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#cdbfa8,var(--sienna))}
+.lever input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:38px;margin-top:-14px;border-radius:7px;border:1px solid #5d461c;background:linear-gradient(90deg,#f6e1a8,#c9a35c 50%,#8a6a2e);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.lever input::-moz-range-thumb{width:24px;height:36px;border-radius:7px;border:1px solid #5d461c;background:linear-gradient(90deg,#f6e1a8,#c9a35c 50%,#8a6a2e)}
+.t-status{width:100%;margin:0;font-size:13px;color:var(--ink2);min-height:1.4em}
+
+/* the save-time demo follows its window's width, not the screen's */
+.slot-2{container-type:inline-size;container-name:win}
+@container win (max-width:619px){
+  .time{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .t-mail{border-right:0;border-bottom:1px solid #ddd0b6;padding:10px 12px 8px;overflow:visible}
+  .t-from{font-size:13px}
+  .t-body{font-size:13.5px;line-height:1.4;margin-bottom:0}
+  .t-subj{margin-bottom:2px;font-size:14px}
+  .m-step{font-size:11.5px;padding:6px 8px}
+  .card{padding:10px 12px;gap:6px}
+  .card dl{font-size:12.5px;gap:3px 10px}
+  .card-h b{font-size:18px}
+  .next,.draft{font-size:12px}
+  .next{padding:7px 9px}
+  .t-demo{display:none}
+  .t-controls{padding:8px 12px;gap:6px 12px}
+  .t-push{flex:1 1 auto;min-height:42px}
+  .lever{min-width:0;font-size:12px;flex:1 1 100%;order:2}
+  .t-status{order:3;font-size:12.5px}
+  .m-step{max-width:78%}
+}
+/* light demo without WebGL */
+.light2d{display:none;position:absolute;z-index:2}
+.no-webgl .light2d.on{display:block}
+
+/* ---------- pages that hang in front of the room ---------- */
+.pages{position:absolute;z-index:8;left:0;top:0;width:100%;height:100svh;min-height:var(--appMin);pointer-events:none}
+.page{position:absolute;inset:0;visibility:hidden;transition:visibility 0s linear .5s}
+.page.on{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.page h2:focus{outline:none}
+/* the near layer: title and words, on the cream panel */
+.pp{position:absolute;left:var(--g);top:calc(var(--headH) + 4vh);bottom:0;width:var(--panelW);overflow-y:auto;scrollbar-width:thin;padding:0 6px 58px 0;display:flex;flex-direction:column}
+.pp-head{margin-top:auto}
+.pp>*>*,.pp>p{opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .45s ease}
+.page.on .pp>*>*,.page.on .pp>p{opacity:1;transform:none;transition:opacity .5s ease .18s,transform .7s cubic-bezier(.2,.7,.1,1) .18s}
+.pp .sub{margin:0 0 30px;color:#2b3a50}
+.pp h3{font:700 16px/1.3 var(--text);margin:0 0 14px}
+.pp .small{font-size:14px;color:var(--mist)}
+.pp .mail{font-weight:700;text-underline-offset:4px;overflow-wrap:anywhere}
+.steps-l{list-style:none;margin:0 0 28px;padding:0;counter-reset:s;display:grid;gap:16px}
+.steps-l li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:0 10px}
+.steps-l li::before{content:counter(s);grid-row:span 2;font:400 34px/.95 var(--display);color:var(--terra)}
+.steps-l b{font-size:16px;line-height:1.3}
+.steps-l p{margin:3px 0 0;font-size:15px;line-height:1.45;color:#34425a}
+
+/* the middle layer: sheets on cables. Each layer leans against the pointer by its own depth. */
+.hang{position:absolute;left:calc(var(--panelR) + 56px);right:var(--gr);top:0;bottom:0}
+.hang-l{--dz:12;transform:translate3d(calc(var(--px,0) * var(--dz) * -1px),calc(var(--py,0) * var(--dz) * -.5px),0)}
+.sheet{--eye:radial-gradient(circle at 22px 7px,var(--brasslo) 0 1.5px,var(--brass) 2px 3px,transparent 3.5px),radial-gradient(circle at calc(100% - 22px) 7px,var(--brasslo) 0 1.5px,var(--brass) 2px 3px,transparent 3.5px);
+  position:relative;border-radius:3px;background:var(--eye),var(--paper);color:var(--ink);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 -1px var(--ivory2),0 22px 40px -14px rgba(24,35,52,.34),0 50px 90px -30px rgba(24,35,52,.28);
+  transform-origin:50% -900px;opacity:0;transform:translateY(-46px);transition:opacity .3s ease,transform .45s cubic-bezier(.5,0,.8,.4)}
+.sheet::before,.sheet::after{content:"";position:absolute;bottom:calc(100% - 7px);width:1px;height:var(--cab,160vh);background:var(--cable);pointer-events:none}
+.sheet::before{left:21.5px}.sheet::after{right:21.5px}
+.page.on .sheet{opacity:1;transform:none;animation:hang 1.6s cubic-bezier(.25,.6,.3,1) var(--dl,0s) both}
+/* lowered on its cables, it overshoots and settles like the sculpture's plates */
+@keyframes hang{
+  0%{opacity:0;transform:translateY(-90px) rotate(-1.4deg)}
+  22%{opacity:1}
+  40%{transform:translateY(7px) rotate(.8deg)}
+  60%{transform:translateY(-2px) rotate(-.4deg)}
+  80%{transform:translateY(1px) rotate(.15deg)}
+  100%{opacity:1;transform:none}}
+
+/* what we make */
+.mk img{display:block;width:calc(100% - 24px);height:auto;aspect-ratio:4/3;object-fit:cover;margin:18px 12px 0;border-radius:2px;background:var(--sky2)}
+.mk-b{padding:16px 22px 18px}
+.mk h3{font:400 26px/1.06 var(--display);letter-spacing:-.01em;margin:0 0 10px}
+.mk p{margin:0 0 8px;font-size:15.5px;line-height:1.5;color:#34425a}
+.link{display:inline-block;padding:6px 0;color:var(--terra);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.link:hover{color:var(--terralo)}
+.pg-make .hang{display:flex;gap:22px;align-items:flex-start;padding-top:var(--headH)}
+.pg-make .hang-l{flex:1 1 0;max-width:330px}
+.pg-make .hang-l:nth-child(1){margin-top:7vh;--dz:15}
+.pg-make .hang-l:nth-child(2){margin-top:15vh;--dz:9;--dl:.09s}
+.pg-make .hang-l:nth-child(3){margin-top:3vh;--dz:12;--dl:.18s}
+.pg-make .hang-l:nth-child(2) .sheet{--dl:.09s}
+.pg-make .hang-l:nth-child(3) .sheet{--dl:.18s}
+
+/* start a project */
+.pg-start .hang-l{position:absolute;left:0;top:calc(var(--headH) + 3vh);width:min(600px,100%);--dz:10}
+.sheet-in{padding:28px 32px 24px}
+.form-sheet .sheet-in{max-height:calc(100svh - var(--headH) - 3vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.form-sheet h3,.slip h3{font:400 30px/1.05 var(--display);letter-spacing:-.01em;margin:0 0 6px}
+.form-sheet .sub{margin:0 0 20px;color:var(--ink2);font-size:15.5px}
+.slip{position:absolute;left:44px;right:-28px;top:56px;--cab:160vh;scroll-margin:14px}
+.slip[hidden]{display:none!important}
+.page.on .slip{animation:hang 1.3s cubic-bezier(.25,.6,.3,1) both}
+.bf{display:grid;gap:16px}
+.bf .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bf label,.bf legend{display:block;font-weight:700;font-size:15px;margin-bottom:6px;padding:0}
+.bf .opt-l{font-weight:400;color:var(--ink2)}
+.bf fieldset{border:0;margin:0;padding:0}
+.bf input[type=text],.bf input[type=email],.bf textarea,.bf select{width:100%;min-height:46px;border:1.5px solid #cbbfa7;border-radius:8px;padding:9px 12px;background:#fff;font-size:16px;color:var(--ink)}
+.bf textarea{min-height:96px;resize:vertical;line-height:1.45}
+.bf input:focus,.bf textarea:focus,.bf select:focus{outline:3px solid var(--sienna);outline-offset:1px;border-color:var(--ink)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kind{position:relative}
+.kind input{position:absolute;opacity:0}
+.kind span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:21px;border:1.5px solid #cbbfa7;background:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.kind input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kind input:focus-visible+span{outline:3px solid var(--sienna);outline-offset:2px}
+.err{color:#9b2c0c;font-size:14px;font-weight:600;margin:0;min-height:0}
+.err:empty{display:none}
+.bf .go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:2px}
+.bf .go small{color:var(--ink2);font-size:14px}
+.slip p{margin:0 0 14px;color:var(--ink2)}
+.preview{white-space:pre-wrap;font:14px/1.5 var(--text);background:#fff;border:1px solid #ddd0b6;border-radius:8px;padding:14px;max-height:min(240px,32svh);overflow:auto;margin:0 0 16px;color:var(--ink)}
+.slip .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.slip .to{font-size:15px;margin:0}
+.slip .to b{overflow-wrap:anywhere}
+
+/* the phone menu hangs down like the other sheets */
+.menu{position:fixed;inset:0;z-index:30;background:rgba(24,35,52,.3)}
+.menu .sheet{position:absolute;left:var(--g);right:var(--gr);top:calc(env(safe-area-inset-top,0px) + 74px);opacity:1;transform:none;animation:hang 1.2s cubic-bezier(.25,.6,.3,1) both}
+.menu .sheet-in{padding:22px 22px 14px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--ivory2);font:400 27px/1.1 var(--display);letter-spacing:-.01em;text-decoration:none}
+.menu li:last-child a{border-bottom:0}
+.menu a[aria-current=page]{color:var(--terra)}
+.menu .sm{font:600 15px/1.3 var(--text);color:var(--ink2);margin:14px 0 2px}
+.menu-x{position:absolute;right:10px;top:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid #cbbfa7;background:#fff;font-size:22px;line-height:1;cursor:pointer}
+
+/* ---------- responsive ---------- */
+@media (min-width:900px) and (max-width:1179px){
+  .pg-make .hang{flex-direction:column;align-items:stretch;gap:24px;padding:calc(var(--headH) + 14px) 4px 24px 0;overflow-y:auto;scrollbar-width:thin}
+  .pg-make .hang-l{flex:none;max-width:600px;margin-top:0!important}
+  .pg-make .sheet{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center}
+  .pg-make .hang-l+.hang-l .sheet{--cab:24px}
+  .mk img{width:calc(100% - 12px);margin:20px 0 14px 12px}
+  .mk-b{padding:14px 20px 12px}
+  .mk h3{font-size:23px;margin-bottom:6px}
+  .mk p{font-size:14.5px;line-height:1.45;margin-bottom:2px}
+}
+/* short laptop screens: the brief sheet tightens so it fits without scrolling */
+@media (min-width:900px) and (max-height:820px){
+  .pg-start .hang-l{top:calc(var(--headH) + 10px)}
+  .form-sheet .sheet-in{max-height:calc(100svh - var(--headH) - 26px);padding:22px 28px 18px}
+  .bf{gap:11px}
+  .bf textarea{min-height:72px}
+  .bf input[type=text],.bf input[type=email],.bf select{min-height:42px;padding:7px 12px}
+  .bf label,.bf legend{margin-bottom:4px}
+  .kind span{min-height:38px}
+  .form-sheet h3{font-size:26px;margin-bottom:2px}
+  .slip{top:36px}
+}
+@media (max-width:899px){
+  :root{--railH:96px;--headH:64px;--appMin:600px}
+  .nav{display:none}
+  .menu-b{display:grid}
+  .top{gap:10px}
+  .brand img{height:30px}
+  .ticket{margin-top:calc(env(safe-area-inset-top,0px) + 10px);min-height:42px;padding:4px 14px 0;font-size:14px}
+  .ticket::before,.ticket::after{height:calc(16px + env(safe-area-inset-top,0px))}
+  html[data-page=what-we-make] .top,html[data-page=get-in-touch] .top{background:var(--cream)}
+  .scrim::after{display:none}
+  .hero{min-height:600px}
+  .scrim{background:linear-gradient(180deg,rgba(214,236,252,.9) 0,rgba(214,236,252,.8) var(--capB,46%),rgba(214,236,252,0) calc(var(--capB,46%) + 60px))}
+  .hero[data-cap="1"] .scrim,.hero[data-cap="2"] .scrim,.hero[data-cap="3"] .scrim{background:linear-gradient(180deg,var(--cream) 0,var(--cream) var(--capB,46%),rgba(253,246,235,0) calc(var(--capB,46%) + 26px))}
+  .hero[data-sheet] .scrim{background:none}
+  .captions{left:var(--g);right:var(--gr);top:calc(var(--headH) + env(safe-area-inset-top,0px));bottom:auto;width:auto}
+  .cap,.cap-d{top:0;bottom:auto;width:100%}
+  h1{font-size:clamp(42px,11.6vw,64px);margin-bottom:14px}
+  .lede{font-size:16.5px;margin-bottom:18px}
+  .ctas .btn{flex:1 1 auto;min-height:46px;padding:0 16px}
+  .cap h2,.pp h2{font-size:clamp(30px,8.6vw,40px);margin-bottom:8px}
+  .cap p{font-size:15.5px;margin-bottom:8px}
+  .cap .note{margin-top:6px;font-size:13px}
+  .ctrl{margin-top:4px}
+  .ctrl label{margin-bottom:0}
+  input[type=range].dial{height:38px}
+  .status{margin-top:4px!important;font-size:15px}
+  .track{margin:0 34px}
+  .track::before{left:-34px;right:-34px}
+  .stop{font-size:14px}
+  .stop .l{display:none}
+  .stop .s{display:inline}
+  .pulley{display:none}
+  .hint{left:calc(var(--g) + 34px)}
+  .grip{width:78px;height:50px;margin:-25px 0 0 -39px}
+  /* inner pages: title band, then the sheets hang one below another */
+  .page{top:calc(var(--headH) + env(safe-area-inset-top,0px));display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+  .pp{display:contents}
+  .pp-head{order:1;margin-top:0;background:var(--cream);padding:6px var(--gr) 20px var(--g);border-bottom:3px solid var(--terra)}
+  .pp-head .sub{margin-bottom:0}
+  .hang{order:2;position:static;flex:none;display:flex;flex-direction:column;gap:34px;padding:34px var(--gr) 38px var(--g)}
+  .pp-more{order:3;background:var(--cream);padding:24px var(--gr) calc(28px + env(safe-area-inset-bottom,0px)) var(--g);border-top:3px solid var(--terra)}
+  .pp-more:empty{display:none}
+  .page .sheet{--cab:34px}
+  .pg-make .hang{padding-top:34px}
+  .pg-make .hang-l{margin:0!important;max-width:none}
+  .pg-start .hang-l{position:relative;top:auto;width:auto}
+  .hang-l{transform:none}
+  .form-sheet .sheet-in{max-height:none;overflow:visible}
+  .sheet-in{padding:22px 18px 20px}
+  .slip{left:12px;right:-6px;top:40px}
+  .bf .row{grid-template-columns:1fr}
+}
+@media (max-width:379px){.brand img{height:26px}.ticket{padding:4px 11px 0}}
+@media (max-width:899px) and (max-height:700px){h1{font-size:clamp(36px,10vw,48px)}.lede{font-size:15.5px;margin-bottom:14px}}
+@media (prefers-reduced-motion:reduce){
+  .cap,.cap.on,.slot,.slot.open,.slot::before,.slot::after,.m-step,.room,.poster,.rail,.pp>*>*,.pp>p,.sheet,.page,.top{transition:none!important}
+  .page.on .sheet,.page.on .slip,.menu .sheet,.ticket:hover{animation:none!important}
+  .hang-l{transform:none!important}
+}
+/* no JS: the opening statement, then every page in order, and the email link; the controls stay hidden */
+html:not(.js) .rail,html:not(.js) .slot,html:not(.js) .menu-b{display:none}
+html:not(.js) .cap-0{opacity:1;visibility:visible;transform:none}
+html:not(.js) .poster,.no-webgl .poster{display:block}
+html:not(.js) .room,.no-webgl .room{display:none}
+html:not(.js) .pages{position:static;height:auto;min-height:0;pointer-events:auto}
+html:not(.js) .page{position:static;display:block;visibility:visible;background:var(--cream);padding:56px var(--gr) 56px var(--g);border-top:3px solid var(--terra)}
+html:not(.js) .pp,html:not(.js) .hang{position:static;width:auto;overflow:visible;padding:0}
+html:not(.js) .pp>*>*,html:not(.js) .pp>p,html:not(.js) .sheet{opacity:1;transform:none;animation:none}
+html:not(.js) .hang{display:flex;flex-wrap:wrap;gap:40px;margin-top:40px}
+html:not(.js) .hang-l{transform:none;margin:0!important;flex:1 1 280px;position:static;width:auto}
+html:not(.js) .sheet{--cab:40px}
+html:not(.js) .form-sheet .sheet-in{max-height:none}
+</style>
+
+<header class="top">
+  <a class="brand" href="#" data-nav="" aria-label="JKG Dreams home"><img src="assets/jkg-dreams-logo.png" alt="JKG Dreams" width="206" height="46"></a>
+  <nav class="nav" aria-label="Pages">
+    <a href="#get-found" data-nav="demos">The demos</a>
+    <a href="#what-we-make" data-nav="what-we-make">What we make</a>
+  </nav>
+  <a class="ticket" href="#get-in-touch" data-nav="get-in-touch">Get in touch</a>
+  <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span class="vh">Menu</span></button>
+</header>
+
+<main>
+<section class="hero" id="top" data-cap="0" aria-label="The machine">
+  <canvas class="room" aria-hidden="true"></canvas>
+  <picture>
+    <source media="(max-width:899px)" srcset="assets/poster-phone.jpg">
+    <img class="poster" src="assets/poster.jpg" alt="A suspended sculpture of sienna ceramic frames and brass plates hanging in a bright sky-blue room, ivory light showing through its gaps.">
+  </picture>
+  <canvas class="light2d" aria-label="Light passing through three cut discs onto a screen"></canvas>
+  <div class="scrim"></div>
+
+  <div class="captions">
+    <div class="cap cap-0 on" data-stage="0">
+      <h1 tabindex="-1">Build what you wish existed.</h1>
+      <p class="lede">JKG Dreams makes websites that get you found, custom tools that take tedious work off your plate, and interactive experiences people remember. For businesses and independent creators.</p>
+      <div class="ctas">
+        <a class="btn btn-terra" href="#get-found" data-go="1">Explore the demos</a>
+      </div>
+    </div>
+    <div class="cap cap-d cap-1" data-stage="1">
+      <h2 tabindex="-1">Get found</h2>
+      <p>A cluttered booking page loses people on a phone. Drag the divider across this sample page, then book a fitting in the version that works.</p>
+      <div class="act"><button class="btn btn-line btn-sm" type="button" id="found-reset" hidden>Show the old page again</button></div>
+      <p class="note">Sample business and demo data. Nothing gets booked.</p>
+    </div>
+    <div class="cap cap-d cap-2" data-stage="2">
+      <h2 tabindex="-1">Save time</h2>
+      <p>One inquiry, handled two ways. Push it through the manual routine, then pull the lever and watch the same email become a handoff someone can act on.</p>
+      <p class="note">Sample inquiry. Every name and number is demo data.</p>
+    </div>
+    <div class="cap cap-d cap-3" data-stage="3">
+      <h2 tabindex="-1">Make it memorable</h2>
+      <p>A lamp, a mirror and three cut brass discs. Bend the beam and turn the discs. The picture only exists when everything lines up.</p>
+      <div class="ctrl"><label for="bend">Bend the beam <output id="bend-o" for="bend">6.5°</output></label><input class="dial" type="range" id="bend" min="-12" max="12" step="0.1" value="6.5"></div>
+      <div class="ctrl"><label for="turn">Turn the discs <output id="turn-o" for="turn">47°</output></label><input class="dial" type="range" id="turn" min="-180" max="180" step="0.5" value="47"></div>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <p class="status" id="status3" aria-live="polite">Scattered light.</p>
+    </div>
+  </div>
+
+
+  <!-- Get found: sample booking page -->
+  <div class="slot slot-1" id="slot-1" role="group" aria-label="Get found demo: sample booking page">
+    <div class="found" id="found">
+      <div class="fv old" aria-hidden="true"><div class="o-in">
+        <div class="o-bar"><i></i><b>FERN&amp;FOLD</b><i></i><i></i></div>
+        <div class="o-promo">FREE GIFT WRAP ON VOUCHERS!!! NEW WINTER HOURS!!! FOLLOW US FOR DEALS</div>
+        <div class="o-hero">Welcome to Fern &amp; Fold Tailoring, family run alterations and repairs serving the whole community with pride</div>
+        <div class="o-dots"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="o-links"><span>About</span><span>Services</span><span>Gallery</span><span>FAQ</span><span>Blog</span><span>Contact</span></div>
+        <p class="o-tiny">Appointments may be requested using the form below. Please allow 2 to 3 business days for a response. Walk-ins welcome subject to availability. Please read our cancellation policy before requesting.</p>
+        <div class="o-form"><b>REQUEST AN APPOINTMENT</b>
+          <span>First name*</span><i></i><span>Last name*</span><i></i><span>Email*</span><i></i><span>Confirm email*</span><i></i><span>Phone*</span><i></i><span>Preferred date (DD/MM/YYYY)*</span><i></i><span>Service*</span><i></i><span>How did you hear about us?</span><i></i><span>Message*</span><i class="ta"></i>
+          <div class="o-cap">[ ] I am not a robot</div><div class="o-sub">SUBMIT REQUEST</div>
+        </div>
+        <div class="o-pop"><small>x</small><b>WAIT! DON'T GO!</b>Join our newsletter for 10% off your first alteration</div>
+        <div class="o-chat">Chat with us!</div>
+        <div class="o-cookie">We use cookies to give you the best experience. By continuing to browse you agree to our use of cookies.<br><span>Accept all</span><span>Settings</span></div>
+      </div></div>
+      <div class="fv new" id="found-new">
+        <div class="n-head"><p class="n-name">Fern &amp; Fold Tailoring</p><p class="n-sub">Alterations and repairs. Book a fitting in three steps.</p></div>
+        <form class="n-form" id="book" novalidate>
+          <fieldset><legend><span>1</span>What do you need?</legend>
+            <div class="n-grid" id="svc"></div>
+          </fieldset>
+          <fieldset><legend><span>2</span>When?</legend>
+            <div class="chips" id="days" role="group" aria-label="Day"></div>
+            <div class="chips" id="times" role="group" aria-label="Time"></div>
+          </fieldset>
+          <fieldset><legend><span>3</span>Your details</legend>
+            <label class="fld"><span>Name</span><input id="b-name" autocomplete="off" placeholder="Alex Rivera"></label>
+            <label class="fld"><span>Mobile</span><input id="b-phone" inputmode="tel" autocomplete="off" placeholder="555-0142"></label>
+          </fieldset>
+          <div class="n-bar"><button class="n-book" id="b-go" type="submit" disabled>Choose a service</button></div>
+        </form>
+        <div class="n-done" id="b-done" hidden>
+          <h3>Booked.</h3>
+          <dl id="b-sum"></dl>
+          <p class="small">This is a demo. Nothing was booked and no text was sent.</p>
+          <button class="btn btn-ink btn-sm" type="button" id="b-again">Book another</button>
+        </div>
+      </div>
+      <span class="tag tag-old">Old page</span><span class="tag tag-new">New page</span>
+      <div class="split" id="split" role="slider" tabindex="0" aria-label="Divider between the old and new booking page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66" aria-valuetext="Old page fills 66 percent"><b></b></div>
+    </div>
+  </div>
+
+  <!-- Save time: sample inquiry -->
+  <div class="slot slot-2" id="slot-2" role="group" aria-label="Save time demo: one sample inquiry">
+    <div class="time" id="time">
+      <section class="t-mail" aria-label="Sample inquiry email">
+        <p class="t-from"><b>Priya N.</b><span>9:14 am</span></p>
+        <p class="t-subj">quote for event?</p>
+        <p class="t-body">Hi! We're planning a retirement party for my dad on <mark data-k="date">Saturday March 13</mark>, around <mark data-k="guests">40 people</mark> at the <mark data-k="place">community hall on Elm St</mark>. Do you do <mark data-k="want">desserts and coffee</mark>? Budget is <mark data-k="budget">around $600, flexible</mark>. Can you call me at <mark data-k="phone">555-0187</mark> <mark data-k="when">after 5</mark>? Thanks!! Priya</p>
+        <p class="t-demo">Sample inquiry to Moss Lane Bakery, a demo business.</p>
+      </section>
+      <section class="t-desk" aria-label="What happens to the inquiry">
+        <div class="t-stage">
+          <p class="t-empty" id="t-empty">This inbox is run by hand. Push the email through and see where it ends up.</p>
+          <div class="t-messy" id="t-messy" aria-live="polite"></div>
+          <div class="t-hand" id="t-hand">
+            <div class="card-frame"><div class="card">
+              <div class="card-h"><b>New catering inquiry</b><span>For Dana</span></div>
+              <dl>
+                <dt>Contact</dt><dd><span class="slotv" data-k="phone">Priya N., 555-0187</span> <span class="slotv" data-k="when">after 5 pm</span></dd>
+                <dt>Event</dt><dd>Retirement party, <span class="slotv" data-k="date">Sat, March 13</span></dd>
+                <dt>Guests</dt><dd><span class="slotv" data-k="guests">About 40</span></dd>
+                <dt>Where</dt><dd><span class="slotv" data-k="place">Elm St community hall</span></dd>
+                <dt>Wants</dt><dd><span class="slotv" data-k="want">Desserts and coffee</span></dd>
+                <dt>Budget</dt><dd><span class="slotv" data-k="budget">About $600, flexible</span></dd>
+              </dl>
+              <div class="next"><i></i><span><b>Next step:</b> call Priya today after 5 pm. March 13 is open on the calendar.</span></div>
+              <p class="draft">Reply draft ready: "Hi Priya, thanks for thinking of us for your dad's party. Yes, we do desserts and coffee for 40. I'll call you after 5 today."</p>
+            </div></div>
+          </div>
+          <div class="t-fly" id="t-fly" aria-hidden="true"></div>
+        </div>
+        <div class="t-controls">
+          <button class="t-push" type="button" id="t-push">Push it through by hand</button>
+          <label class="lever"><span>By hand</span><input type="range" id="t-lever" min="0" max="1000" value="0" aria-label="Lever: from by hand to automated"><span>Automated</span></label>
+          <p class="t-status" id="t-status" aria-live="polite">Start by pushing the email through the manual routine.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="rail">
+    <p class="hint" id="hint">Drag the grip, or pick a stop</p>
+    <div class="track" id="track">
+      <button class="stop on" type="button" data-go="0" style="--x:0"><span class="l">The idea</span><span class="s">Idea</span></button>
+      <button class="stop" type="button" data-go="1" style="--x:.3333"><span class="l">Get found</span><span class="s">Found</span></button>
+      <button class="stop" type="button" data-go="2" style="--x:.6667"><span class="l">Save time</span><span class="s">Time</span></button>
+      <button class="stop" type="button" data-go="3" style="--x:1"><span class="l">Make it memorable</span><span class="s">Memorable</span></button>
+      <div class="grip locked" id="grip" role="slider" tabindex="0" aria-label="Machine grip" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="The idea" aria-keyshortcuts="ArrowLeft ArrowRight Home End"></div>
+    </div>
+    <div class="pulley" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="pages">
+  <section class="page pg-make" id="what-we-make" aria-labelledby="make-h">
+    <div class="pp">
+      <div class="pp-head">
+        <h2 id="make-h" tabindex="-1">What we make</h2>
+        <p class="sub">Three kinds of work, often in the same project. Each one is built for a specific business or creator and the people they serve.</p>
+      </div>
+    </div>
+    <div class="hang">
+      <div class="hang-l"><article class="sheet mk">
+        <img src="assets/demo-found.jpg" width="640" height="480" alt="The Get found demo: a clean booking page for a sample tailor, framed by the sculpture." loading="lazy">
+        <div class="mk-b"><h3>Websites that get you found</h3><p>Fast, clear sites built for the phone in someone's hand. Booking pages, menus, portfolios and shops that let people do what they came to do in a few taps.</p><a class="link" href="#get-found" data-nav="get-found">Try the booking demo</a></div>
+      </article></div>
+      <div class="hang-l"><article class="sheet mk">
+        <img src="assets/demo-time.jpg" width="640" height="480" alt="The Save time demo: a sample inquiry email beside the organized handoff it became." loading="lazy">
+        <div class="mk-b"><h3>Tools that save time</h3><p>Custom software for the jobs you keep doing by hand. Inquiries that arrive as complete handoffs, forms that sort themselves, spreadsheets nobody has to retype.</p><a class="link" href="#save-time" data-nav="save-time">Try the inquiry demo</a></div>
+      </article></div>
+      <div class="hang-l"><article class="sheet mk">
+        <img src="assets/demo-light.jpg" width="640" height="480" alt="The Make it memorable demo: the JKG Dreams ship drawn in points of light on the wall." loading="lazy">
+        <div class="mk-b"><h3>Experiences people remember</h3><p>Interactive pieces built around one idea: a product people can configure, a story they can explore, a launch page worth sending to a friend.</p><a class="link" href="#make-it-memorable" data-nav="make-it-memorable">Try the light demo</a></div>
+      </article></div>
+    </div>
+  </section>
+
+  <section class="page pg-start" id="get-in-touch" aria-labelledby="start-h">
+    <div class="pp">
+      <div class="pp-head">
+        <h2 id="start-h" tabindex="-1">Get in touch</h2>
+        <p class="sub">A short brief is enough. It opens as an email from you, so you can change anything before it goes.</p>
+      </div>
+      <div class="pp-more">
+        <h3>How a project starts</h3>
+        <ol class="steps-l">
+          <li><b>Send a short brief</b><p>A few sentences on what you want to exist and who it's for.</p></li>
+          <li><b>Get questions and a first step</b><p>We write back in plain language: what we'd build first, what it involves, and anything we need to know.</p></li>
+          <li><b>Try it while it's built</b><p>You see working pieces early, so changes happen while they're still easy to make.</p></li>
+        </ol>
+        <p class="small">Rather write it yourself? Email <a class="mail" href="mailto:jkg.dreams@gmail.com">jkg.dreams@gmail.com</a></p>
+        <p class="small">© 2026 JKG Dreams</p>
+      </div>
+    </div>
+    <div class="hang">
+      <div class="hang-l">
+        <div class="sheet form-sheet"><div class="sheet-in">
+          <form class="bf" id="bf" action="mailto:jkg.dreams@gmail.com" method="post" enctype="text/plain" novalidate>
+            <h3>Your brief</h3>
+            <fieldset><legend>What do you want to make? <span class="opt-l">Pick any</span></legend>
+              <div class="kinds">
+                <label class="kind"><input type="checkbox" name="kind" value="A website"><span>A website</span></label>
+                <label class="kind"><input type="checkbox" name="kind" value="A custom tool"><span>A custom tool</span></label>
+                <label class="kind"><input type="checkbox" name="kind" value="An interactive experience"><span>An interactive experience</span></label>
+                <label class="kind"><input type="checkbox" name="kind" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <div><label for="f-about">What should exist that doesn't yet?</label><textarea id="f-about" name="about" placeholder="What it is, who it's for, and what it should do." required></textarea></div>
+            <div class="row">
+              <div><label for="f-name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+              <div><label for="f-email">Your email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+            </div>
+            <div class="row">
+              <div><label for="f-org">Business or project <span class="opt-l">optional</span></label><input type="text" id="f-org" name="org" autocomplete="organization"></div>
+              <div><label for="f-when">Timing <span class="opt-l">optional</span></label><select id="f-when" name="when"><option value="">No fixed date</option><option>As soon as possible</option><option>In the next 1 to 3 months</option><option>Later this year</option><option>Just exploring</option></select></div>
+            </div>
+            <div><label for="f-link">A link we should see <span class="opt-l">optional</span></label><input type="text" id="f-link" name="link" inputmode="url" placeholder="Your current site, a reference, anything"></div>
+            <p class="err" id="f-err" role="alert"></p>
+            <div class="go"><small>Goes to jkg.dreams@gmail.com</small><button class="btn btn-terra" type="submit">Prepare my email</button></div>
+          </form>
+        </div></div>
+        <div class="sheet slip" id="ready" role="region" aria-labelledby="ready-h" hidden><div class="sheet-in">
+          <h3 id="ready-h" tabindex="-1">Your brief is ready</h3>
+          <p>Open it in your email app to send it, or copy it into any email.</p>
+          <pre class="preview" id="preview"></pre>
+          <div class="acts"><a class="btn btn-terra" id="mailto" href="mailto:jkg.dreams@gmail.com">Open in email app</a><button class="btn btn-line" type="button" id="copy">Copy brief</button><button class="btn btn-quiet" type="button" id="edit">Edit the brief</button></div>
+          <p class="to">Send to <b>jkg.dreams@gmail.com</b> <span id="copied" aria-live="polite"></span></p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<div class="menu" id="menu" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Pages"><div class="sheet-in">
+    <button class="menu-x" type="button" aria-label="Close the menu">×</button>
+    <ul>
+      <li><a href="#" data-nav="">Home</a></li>
+      <li><a href="#get-found" data-nav="get-found">Get found</a></li>
+      <li><a href="#save-time" data-nav="save-time">Save time</a></li>
+      <li><a href="#make-it-memorable" data-nav="make-it-memorable">Make it memorable</a></li>
+      <li><a href="#what-we-make" data-nav="what-we-make">What we make</a></li>
+      <li><a href="#get-in-touch" data-nav="get-in-touch">Get in touch</a></li>
+    </ul>
+    <p class="sm">jkg.dreams@gmail.com</p>
+  </div></div>
+</div>
+
+<script src="app.js"></script>
+
+</html>
