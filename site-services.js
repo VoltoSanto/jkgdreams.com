@@ -25,16 +25,38 @@
   const deliveryNote = form.querySelector(".go small");
   const endpoint = "https://usebasin.com/f/" + formId;
   let pending = false;
+  let useEmailDraft = false;
+  const fallback = document.createElement("button");
+  fallback.type = "button";
+  fallback.className = "btn btn-line";
+  fallback.textContent = "Prepare an email instead";
+  const fallbackRow = document.createElement("div");
+  fallbackRow.hidden = true;
+  fallbackRow.append(fallback);
+  status.after(fallbackRow);
+
+  fallback.addEventListener("click", () => {
+    if (pending) return;
+    useEmailDraft = true;
+    try {
+      // This dispatches submit synchronously; the original handler then prepares the current brief.
+      form.requestSubmit();
+    } finally {
+      useEmailDraft = false;
+    }
+  });
 
   button.textContent = "Send inquiry";
   intro.textContent = "Send a short brief here. We’ll reply by email.";
   deliveryNote.textContent = "Basin processes this form for JKG Dreams. Please don’t include sensitive information.";
 
   form.addEventListener("submit", async (event) => {
+    if (useEmailDraft) return;
     event.preventDefault();
     event.stopImmediatePropagation(); // The original draft handler is the unconfigured fallback.
     if (pending) return;
     error.textContent = "";
+    fallbackRow.hidden = true;
     status.hidden = true;
     status.textContent = "";
 
@@ -88,7 +110,8 @@
     } catch {
       status.hidden = true;
       status.textContent = "";
-      error.textContent = "We couldn’t confirm delivery. Your brief is still here. You can try again or use the email link.";
+      error.textContent = "We couldn’t confirm delivery. Your brief is still here. You can prepare an email with what you entered.";
+      fallbackRow.hidden = false;
     } finally {
       clearTimeout(timeout);
       pending = false;
