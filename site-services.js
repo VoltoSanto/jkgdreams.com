@@ -10,8 +10,8 @@
       location.protocol === "https:" && location.hostname === "jkgdreams.com") {
     const beacon = document.createElement("script");
     beacon.type = "module";
-    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    beacon.setAttribute("data-cf-beacon", JSON.stringify({ token }));
+    // Cloudflare documents the URL token for dynamically inserted tags.
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js?token=" + token;
     document.head.append(beacon);
   }
 
